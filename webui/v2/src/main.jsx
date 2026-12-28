@@ -62,7 +62,7 @@ function PreviewBar() {
   const { setModal } = useStore();
   const [off, setOff] = useState(() => sessionStorage.getItem("hf-preview-bar") === "1");
   if (off) return null;
-  return <div className="alert" role="note"><Icon name="info" size={20} /><p>This is a preview of version 2. To make things for real, run it on your own computer. <button type="button" className="link" onClick={() => setModal({ type: "get" })}>Get Homefield</button></p>
+  return <div className="alert" role="note"><Icon name="info" size={20} /><p>This is a preview of version 2. To make things for real, run it on your own computer. <button type="button" className="link" onClick={() => setModal({ type: "get" })}>Get Homefield</button> <a className="btn line" href="v1/">See version 1</a></p>
     <button type="button" className="round" aria-label="Close this note" onClick={() => { sessionStorage.setItem("hf-preview-bar", "1"); setOff(true); }}><Icon name="x" size={18} /></button></div>;
 }
 

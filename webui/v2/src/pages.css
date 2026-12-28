@@ -16,7 +16,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .running { position: relative; display: flex; align-items: center; min-height: 40px; padding: 0 14px; margin-right: 6px; border-radius: 12px; overflow: hidden; background: color-mix(in oklab, var(--base) 70%, transparent); color: #fff; font-weight: 650; font-size: 15px; font-variant-numeric: tabular-nums; text-decoration: none; white-space: nowrap; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--lamp) 60%, transparent); }
 .running::before { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: var(--lamp); transform-origin: 0 50%; transform: scaleX(var(--p)); transition: transform .6s linear; } .running em { font-style: normal; font-weight: 500; }
 .alert { position: relative; z-index: 21; display: flex; align-items: center; gap: 14px; padding: 10px 22px; background: var(--raise); color: var(--text); font-size: 15.5px; line-height: 1.4; } .alert p { flex: 1; }
-.alert .round { width: 40px; height: 40px; background: none; }
+.alert .round { width: 40px; height: 40px; background: none; } .alert .link { margin-right: 8px; } .alert .btn { min-height: 38px; padding: 0 16px; border-radius: 12px; font-size: 15px; vertical-align: middle; }
 @media (min-width: 1181px) { .alert ~ main .hero { height: calc(100svh - 60px); min-height: 660px; } }
 
 .notices { position: fixed; z-index: 90; right: 20px; top: 80px; display: grid; justify-items: end; gap: 8px; pointer-events: none; }
@@ -87,7 +87,7 @@ dialog { color: var(--text); border: 0; padding: 0; background: none; max-width:
 @media (max-width: 860px) {
   .top { height: 108px; flex-wrap: wrap; align-content: center; gap: 0 12px; padding: 0 14px; } .on-home .top { margin-bottom: -108px; } .brand > span { display: inline; } .top-end { margin-left: auto; } .tabs { order: 3; flex: 1 0 100%; margin: 0 -14px; padding: 0 30px 0 14px; mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 34px), transparent); } .running em { display: none; }
   .on-create .top { position: relative; } .page { min-height: calc(100dvh - 108px); padding-top: 22px; }
-  .on-home .hero { padding-top: clamp(120px, 100svh - var(--low, 552px), 300px); } .alert ~ main .hero { --low: 660px; } .on-home .hero::before { height: 150px; }
+  .on-home .hero { padding-top: clamp(120px, 100svh - var(--low, 552px), 300px); } .alert ~ main .hero { --low: 660px; } .alert .btn { margin-top: 6px; } .alert:has(.btn) ~ main .hero { --low: 706px; } .on-home .hero::before { height: 150px; }
   .viewer[open] { display: block; overflow-y: auto; } .v-stage { padding: 12px; min-height: 40dvh; } .v-stage > :is(img, video) { max-height: 62dvh; height: auto; } .viewer aside { overflow: visible; }
   .fix-in, .reasons, .fixmodels { grid-template-columns: 1fr; } .fix-in > :is(img, video) { max-height: 30dvh; } .sheet footer .btn { flex: 1 1 auto; }
   .mrows li { grid-template-columns: 96px minmax(0, 1fr); gap: 14px 16px; } .mrows li > :is(img, i) { width: 96px; height: 84px; align-self: start; } .mrows dl, .m-go { grid-column: 1 / -1; } .mrows dl { grid-template-columns: 1fr 1fr; } .m-go { grid-auto-flow: column; justify-content: space-between; align-items: center; justify-items: stretch; }
